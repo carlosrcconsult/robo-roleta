@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model results_bets {
+  id            Int      @id @default(autoincrement())
+  result_number Int
+  date          DateTime @db.Timestamp(6)
+  image_base64  String?
+}
